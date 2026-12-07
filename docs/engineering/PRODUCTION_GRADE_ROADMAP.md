@@ -109,12 +109,12 @@ Priority: 🔴 Critical (safety/compliance), 🟠 High (production blocker), �
 
 | Feature | Status | Priority | Notes |
 |---|---|---|---|
-| UDS core (0x10, 0x11, 0x14, 0x19, 0x22, 0x27, 0x2E, 0x31, 0x34, 0x36, 0x37, 0x3E, 0x85) | 🟡 | 🔴 | needs full service set |
+| UDS core (0x10, 0x11, 0x14, 0x19, 0x22, 0x27, 0x2E, 0x31, 0x34, 0x36, 0x37, 0x3E, 0x85) | 🟡 | 🔴 | 0x34/0x36/0x37 base added; backend binding pending |
 | OBD-II (SAE J1979) modes 01-0A | ❌ | 🟠 | |
 | WWH-OBD (ISO 27145) | ❌ | 🟠 | |
 | Readiness monitors (I/M) | ❌ | 🟠 | |
 | Permanent DTCs | 🟡 | 🟠 | faultmanager |
-| Flash programming via UDS (0x34/0x36/0x37) | ❌ | 🔴 | EOL/reprogramming |
+| Flash programming via UDS (0x34/0x36/0x37) | 🟡 | 🔴 | `FlashTransferSession` + services; `IFlashSink` binding pending |
 | Security access (0x27 seed/key) | ❌ | 🔴 | |
 | Tester present (0x3E) | 🟡 | 🟠 | |
 | Response on event (0x86) | ❌ | 🟡 | |

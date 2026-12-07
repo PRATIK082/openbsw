@@ -28,6 +28,9 @@ add_executable(
     src/uds/services/cleardiagnosticinformation/ClearDiagnosticInformationTest.cpp
     src/uds/services/controldtcsetting/ControlDTCSettingTest.cpp
     src/uds/services/readdtcinformation/ReadDTCInformationTest.cpp
+    src/uds/services/requestdownload/RequestDownloadTest.cpp
+    src/uds/services/requesttransferexit/TransferExitTest.cpp
+    src/uds/services/transferdata/TransferDataTest.cpp
     src/uds/services/readdata/MultipleReadDataByIdentifierTest.cpp
     src/uds/services/readdata/ReadDataByIdentifierTest.cpp
     src/uds/services/routinecontrol/RequestRoutineResultsTest.cpp
