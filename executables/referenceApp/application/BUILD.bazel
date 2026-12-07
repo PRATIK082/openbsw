@@ -243,6 +243,26 @@ alias(
 )
 
 cc_library(
+    name = "flash_impl",
+    srcs = ["src/systems/FlashSystem.cpp"],
+    deps = [
+        ":reference_app_headers",
+        "//bazel/config/features:feature_defines",
+        "//libs/bsw/bsp",
+        "//libs/bsw/lifecycle",
+        "//libs/bsw/persistence",
+    ],
+)
+
+alias(
+    name = "flash",
+    actual = select({
+        "//bazel/config/features:flash_enabled": ":flash_impl",
+        "//conditions:default": ":none",
+    }),
+)
+
+cc_library(
     name = "transport_impl",
     srcs = ["src/systems/TransportSystem.cpp"],
     deps = [
@@ -492,6 +512,7 @@ cc_binary(
         ":docan",
         ":doip",
         ":ethernet",
+        ":flash",
         ":middleware",
         ":os_rtos_posix",
         ":reference_app_headers",

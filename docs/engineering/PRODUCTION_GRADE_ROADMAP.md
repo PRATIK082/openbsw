@@ -39,7 +39,7 @@ Priority: 🔴 Critical (safety/compliance), 🟠 High (production blocker), �
 | SPI / I2C / UART drivers | ❌ | 🟠 | sensor/actuator buses |
 | Watchdog (Wdg) driver | ❌ | 🔴 | window/Q&A watchdog HW |
 | GPT / MCU / PLL / clock | 🟡 | 🟠 | clock mgmt, sleep modes |
-| Flash / EEPROM driver (Fls/Eep) | 🟡 | 🔴 | persistence uses RAM emulation today |
+| Flash / EEPROM driver (Fls/Eep) | 🟡 | 🔴 | POSIX memory-backed IFlashDriver + FlashWearStore binding wired in reference app; target drivers pending |
 | NVM (MemIf/MemAcc) abstraction | 🟡 | 🟠 | unify Flash/EEPROM access |
 | Temperature / battery monitor | ❌ | 🟡 | thermal/power safety |
 | PMIC control | ❌ | 🟡 | power sequencing |

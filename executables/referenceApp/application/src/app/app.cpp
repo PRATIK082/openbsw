@@ -60,6 +60,10 @@
 #include "systems/StorageSystem.h"
 #endif // PLATFORM_SUPPORT_STORAGE
 
+#ifdef PLATFORM_SUPPORT_FLASH
+#include "systems/FlashSystem.h"
+#endif // PLATFORM_SUPPORT_FLASH
+
 #include <async/AsyncBinding.h>
 #include <lifecycle/LifecycleLogger.h>
 #include <lifecycle/LifecycleManager.h>
@@ -169,6 +173,10 @@ LifecycleManager lifecycleManager{
 
 #ifdef PLATFORM_SUPPORT_STORAGE
 ::etl::typed_storage<::systems::StorageSystem> storageSystem;
+#endif
+
+#ifdef PLATFORM_SUPPORT_FLASH
+::etl::typed_storage<::systems::FlashSystem> flashSystem;
 #endif
 
 class LifecycleMonitor : private ::lifecycle::ILifecycleListener
@@ -312,6 +320,13 @@ void startApp()
     lifecycleManager.addComponent(
         "storage",
         storageSystem.create(TASK_BSP, TASK_DEMO, ::platform::getStaticBsp().getEepromDriver()),
+        5U);
+#endif
+
+#ifdef PLATFORM_SUPPORT_FLASH
+    lifecycleManager.addComponent(
+        "flash",
+        flashSystem.create(TASK_BSP, ::platform::getStaticBsp().getFlashDriver()),
         5U);
 #endif
 

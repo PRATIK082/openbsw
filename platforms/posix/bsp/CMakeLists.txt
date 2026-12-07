@@ -1,4 +1,5 @@
 add_subdirectory(bspEepromDriver)
+add_subdirectory(bspFlashDriver)
 add_subdirectory(bspInterruptsImpl)
 add_subdirectory(bspMcu)
 add_subdirectory(bspStdio)

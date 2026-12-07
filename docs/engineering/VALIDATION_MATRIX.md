@@ -72,7 +72,7 @@ Legend and scope:
 | nm | 🟡 | 🟡 | ✅ | ❌ | ❌ | ✅ | CanNm/GatewayNm. |
 | linlink | ✅ | 🟡 | ✅ | ❌ | ❌ | ✅ | LinNm. |
 | ethlink | ✅ | 🟡 | ✅ | ❌ | ❌ | ✅ | EthNm. |
-| persistence | 🟡 | 🟡 | ❌ | ❌ | ✅ | ✅ | FlashWearStore tests. |
+| persistence | 🟡 | 🟡 | ❌ | ❌ | ✅ | ✅ | FlashWearStore + POSIX flash driver tests. |
 | routing | 🟡 | 🟡 | ✅ | ❌ | ❌ | 🟡 | Routing utils. |
 | runtime | 🟡 | 🟡 | ❌ | ❌ | ❌ | 🟡 | Runtime glue. |
 | shed | 🟡 | 🟡 | ❌ | ❌ | ❌ | 🟡 | Scheduler. |

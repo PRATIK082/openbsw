@@ -5,7 +5,7 @@ target_include_directories(main PUBLIC include)
 target_link_libraries(
     main
     PRIVATE bspUart asyncBinding lifecycle safeSupervisor
-    PUBLIC bspEepromDriver)
+    PUBLIC bspEepromDriver bspFlashDriver)
 
 if (BUILD_TARGET_RTOS STREQUAL "FREERTOS")
     add_library(osHooks src/osHooks/freertos/osHooks.cpp)

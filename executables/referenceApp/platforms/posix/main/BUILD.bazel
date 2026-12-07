@@ -76,6 +76,7 @@ cc_library(
         ":can",
         ":ethernet",
         "//platforms/posix/bsp/bspEepromDriver:bsp_eeprom_driver",
+        "//platforms/posix/bsp/bspFlashDriver:bsp_flash_driver",
     ],
 )
 
