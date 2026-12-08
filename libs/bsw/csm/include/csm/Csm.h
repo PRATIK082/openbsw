@@ -48,6 +48,11 @@ class ICryptoService
 public:
     virtual ~ICryptoService() = default;
 
+    /// Import raw key material. Returns a handle with id 0 on failure.
+    virtual KeyHandle importKey(KeyType type, std::uint8_t const* key, std::size_t length) = 0;
+    /// Destroy key material referenced by \p key.
+    virtual bool destroyKey(KeyHandle const& key) = 0;
+
     virtual bool aes128EcbEncrypt(KeyHandle const& key, std::uint8_t const* plaintext, std::size_t length,
                                   std::uint8_t* ciphertext) = 0;
     virtual bool aes128EcbDecrypt(KeyHandle const& key, std::uint8_t const* ciphertext, std::size_t length,
@@ -66,8 +71,8 @@ class SoftwareCryptoService : public ICryptoService
 public:
     static SoftwareCryptoService& instance();
 
-    KeyHandle importKey(KeyType type, std::uint8_t const* key, std::size_t length);
-    bool destroyKey(KeyHandle const& key);
+    KeyHandle importKey(KeyType type, std::uint8_t const* key, std::size_t length) override;
+    bool destroyKey(KeyHandle const& key) override;
 
     bool aes128EcbEncrypt(KeyHandle const& key, std::uint8_t const* plaintext, std::size_t length,
                           std::uint8_t* ciphertext) override;
