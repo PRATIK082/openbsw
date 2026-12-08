@@ -34,12 +34,12 @@ referenced from source via Doxygen `\req` / `\trace` tags. No external requireme
 | SYS-ECUMODE-005 | ecumode | same | `EcuModeManagerTest` (run requests) | Partial |
 | SYS-ECUMODE-006 | ecumode | same | `EcuModeManagerTest` | Partial |
 | SYS-PERSIST-001 | persistence | `libs/bsw/persistence/include/persistence/FlashWearStore.h` | `FlashWearStoreTest` | Partial |
-| SYS-PERSIST-002 | persistence | same | `FlashWearStoreTest.DelegatesToFlashDriverWhenBound` | Partial |
+| SYS-PERSIST-002 | persistence, posix BSP | `libs/bsw/persistence/include/persistence/FlashWearStore.h`, `platforms/posix/bsp/bspFlashDriver/include/flash/PosixFlashDriver.h` | `FlashWearStoreTest.DelegatesToFlashDriverWhenBound`, `PosixFlashDriverTest.BindsToFlashWearStore` | Implemented |
 | SYS-UDS-001 | uds | `libs/bsw/uds/include/uds/services/cleardiagnosticinformation/ClearDiagnosticInformation.h` | `ClearDiagnosticInformationTest`, `UdsDemSecurityE2ETest.clear_dtc_invokes_dem_clear_all` | Partial |
 | SYS-UDS-002 | uds | `libs/bsw/uds/include/uds/services/readdtcinformation/ReadDTCInformation.h` | `ReadDTCInformationTest`, `UdsDemSecurityE2ETest.read_dtc_invokes_dem_get_dtcs_with_status` | Partial |
 | SYS-UDS-003 | uds | `libs/bsw/uds/include/uds/services/controldtcsetting/ControlDTCSetting.h` | `ControlDTCSettingTest`, `UdsDemSecurityE2ETest.control_dtc_setting_invokes_dem_suppression` | Partial |
 | SYS-UDS-004 | uds | `libs/bsw/uds/include/uds/services/securityaccess/SecurityAccess.h` | `SecurityAccessTest`, `UdsDemSecurityE2ETest.security_access_seed_key_round_trip` | Partial |
-| SYS-UDS-005 | uds | `libs/bsw/uds/include/uds/services/...` (pending 0x34/0x36/0x37 transfer services) | not implemented | Pending |
+| SYS-UDS-005 | uds, flashtransfer | `libs/bsw/uds/include/uds/services/{requestdownload,transferdata,requesttransferexit}`, `libs/bsw/flashtransfer/include/flashtransfer/FlashTransferSession.h` | `FlashTransferSessionTest`, `RequestDownloadTest`, `TransferDataTest`, `TransferExitTest` | Partial |
 | SYS-FAULT-001 | faultmanager | `libs/bsw/faultmanager` | `FaultManagerTest` (if present) | Not verified |
 | SYS-CRYPTO-001 | csm | `libs/bsw/csm/include/csm/Csm.h` | `CsmAesTest` | Partial |
 | SYS-CRYPTO-002 | csm | `libs/bsw/csm/include/csm/Csm.h` | `CsmSha256Test` | Partial |

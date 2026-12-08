@@ -43,6 +43,9 @@ set(PLATFORM_SUPPORT_IPV6
 set(PLATFORM_SUPPORT_STORAGE
     ON
     CACHE BOOL "Turn persistent storage on or off" FORCE)
+set(PLATFORM_SUPPORT_FLASH
+    ON
+    CACHE BOOL "Turn flash storage support on or off" FORCE)
 set(PLATFORM_SUPPORT_TRANSPORT
     ON
     CACHE BOOL "Turn TRANSPORT support on or off" FORCE)

@@ -76,6 +76,33 @@ cc_library(
 )
 
 bool_flag(
+    name = "flash",
+    build_setting_default = False,
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "flash_enabled",
+    flag_values = {":flash": "true"},
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "flash_disabled",
+    flag_values = {":flash": "false"},
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "flash_defines",
+    defines = select({
+        ":flash_enabled": ["PLATFORM_SUPPORT_FLASH=1"],
+        "//conditions:default": [],
+    }),
+    visibility = ["//visibility:public"],
+)
+
+bool_flag(
     name = "io",
     build_setting_default = False,
     visibility = ["//visibility:public"],
@@ -352,6 +379,7 @@ cc_library(
         ":can0_use_fd_defines",
         ":can_defines",
         ":ethernet_defines",
+        ":flash_defines",
         ":io_defines",
         ":ipv6_defines",
         ":middleware_defines",

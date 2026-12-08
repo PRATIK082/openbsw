@@ -27,6 +27,9 @@ add_library(
     src/uds/services/controldtcsetting/ControlDTCSetting.cpp
     src/uds/services/communicationcontrol/CommunicationControl.cpp
     src/uds/services/readdtcinformation/ReadDTCInformation.cpp
+    src/uds/services/requestdownload/RequestDownload.cpp
+    src/uds/services/requesttransferexit/TransferExit.cpp
+    src/uds/services/transferdata/TransferData.cpp
     src/uds/services/ecureset/ECUReset.cpp
     src/uds/services/ecureset/EnableRapidPowerShutdown.cpp
     src/uds/services/ecureset/HardReset.cpp
@@ -54,6 +57,7 @@ target_link_libraries(
     PUBLIC async
            bsp
            faultmanager
+           flashtransfer
            transport
            transportConfiguration
            udsConfiguration

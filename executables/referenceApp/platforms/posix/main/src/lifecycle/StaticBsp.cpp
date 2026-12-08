@@ -10,4 +10,8 @@
 
 #include "lifecycle/StaticBsp.h"
 
-void StaticBsp::init() { _eepromDriver.init(); }
+void StaticBsp::init()
+{
+    _eepromDriver.init();
+    _flashDriver.init();
+}

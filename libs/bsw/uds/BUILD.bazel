@@ -115,6 +115,7 @@ cc_library(
         "//libs/bsw/async",
         "//libs/bsw/bsp",
         "//libs/bsw/common:configuration",
+        "//libs/bsw/flashtransfer",
     ],
 )
 

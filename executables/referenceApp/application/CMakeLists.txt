@@ -64,6 +64,11 @@ if (PLATFORM_SUPPORT_STORAGE)
     target_sources(app.referenceApp PRIVATE src/systems/StorageSystem.cpp)
 endif ()
 
+if (PLATFORM_SUPPORT_FLASH)
+    target_sources(app.referenceApp PRIVATE src/systems/FlashSystem.cpp)
+    target_link_libraries(app.referenceApp PRIVATE persistence)
+endif ()
+
 set_target_properties(app.referenceApp PROPERTIES SUFFIX ".elf")
 
 if (PLATFORM_SUPPORT_ROM_CHECK)

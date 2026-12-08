@@ -18,6 +18,7 @@ platform(
         # Features
         "--//bazel/config/features:can=true",
         "--//bazel/config/features:ethernet=true",
+        "--//bazel/config/features:flash=true",
         "--//bazel/config/features:io=false",
         "--//bazel/config/features:ipv6=false",
         "--//bazel/config/features:middleware=true",
@@ -203,6 +204,7 @@ platform(
         # Features
         "--//bazel/config/features:can=true",
         "--//bazel/config/features:ethernet=true",
+        "--//bazel/config/features:flash=false",
         "--//bazel/config/features:io=true",
         "--//bazel/config/features:ipv6=false",
         "--//bazel/config/features:middleware=false",
@@ -310,6 +312,7 @@ platform(
         # Features
         "--//bazel/config/features:can=true",
         "--//bazel/config/features:ethernet=false",
+        "--//bazel/config/features:flash=false",
         "--//bazel/config/features:io=false",
         "--//bazel/config/features:ipv6=false",
         "--//bazel/config/features:middleware=false",
@@ -417,6 +420,7 @@ platform(
         # Features
         "--//bazel/config/features:can=true",
         "--//bazel/config/features:ethernet=false",
+        "--//bazel/config/features:flash=false",
         "--//bazel/config/features:io=false",
         "--//bazel/config/features:ipv6=false",
         "--//bazel/config/features:middleware=false",

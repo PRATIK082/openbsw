@@ -11,7 +11,9 @@
 #pragma once
 
 #include "bsp/eeprom/IEepromDriver.h"
+#include "bsp/flash/IFlashDriver.h"
 #include "eeprom/EepromDriver.h"
+#include "flash/PosixFlashDriver.h"
 
 class StaticBsp
 {
@@ -21,7 +23,9 @@ public:
     void init();
 
     eeprom::IEepromDriver& getEepromDriver() { return _eepromDriver; }
+    flash::IFlashDriver& getFlashDriver() { return _flashDriver; }
 
 private:
     ::eeprom::EepromDriver _eepromDriver;
+    ::flash::PosixFlashDriver _flashDriver;
 };

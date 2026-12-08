@@ -210,6 +210,7 @@ if (BUILD_EXECUTABLE STREQUAL "unitTest")
         add_subdirectory(platforms/posix/unitTest EXCLUDE_FROM_ALL)
 
         add_subdirectory(platforms/posix/bsp/bspEepromDriver/test)
+        add_subdirectory(platforms/posix/bsp/bspFlashDriver/test)
         add_subdirectory(platforms/posix/bsp/socketCanTransceiver/test)
 
     elseif (OPENBSW_PLATFORM STREQUAL "stm32")
