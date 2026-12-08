@@ -1,0 +1,5 @@
+add_executable(timingprotectionTest src/timingprotection/ExecutionTimeMonitorTest.cpp)
+
+target_link_libraries(timingprotectionTest PRIVATE timingprotection gmock_main)
+
+gtest_discover_tests(timingprotectionTest PROPERTIES LABELS "timingprotectionTest")
