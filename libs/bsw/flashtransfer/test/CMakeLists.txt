@@ -1,6 +1,8 @@
 add_executable(
-    flashtransferTest src/flashtransfer/FlashTransferSessionTest.cpp)
+    flashtransferTest
+    src/flashtransfer/FlashTransferSessionTest.cpp
+    src/flashtransfer/FlashDriverSinkTest.cpp)
 
-target_link_libraries(flashtransferTest PRIVATE flashtransfer gmock_main)
+target_link_libraries(flashtransferTest PRIVATE flashtransfer bspMock gmock_main)
 
 gtest_discover_tests(flashtransferTest PROPERTIES LABELS "flashtransferTest")
