@@ -41,6 +41,7 @@ add_subdirectory(timer)
 add_subdirectory(util)
 
 if (OPENBSW_CONFIGURE_GENERIC_BSW)
+    add_subdirectory(asil)
     add_subdirectory(blob)
     add_subdirectory(csm)
     add_subdirectory(dds)
