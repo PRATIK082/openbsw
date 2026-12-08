@@ -1,5 +1,6 @@
 add_executable(
     flashtransferTest
+    src/flashtransfer/BankedFlashManagerTest.cpp
     src/flashtransfer/FlashTransferSessionTest.cpp
     src/flashtransfer/FlashDriverSinkTest.cpp)
 

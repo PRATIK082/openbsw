@@ -19,13 +19,18 @@ cc_library(
     deps = [
         "//libs/3rdparty/etl",
         "//libs/bsw/bsp",
+        "//libs/bsw/persistence",
     ],
 )
 
 cc_library(
     name = "flashtransfer_test",
     testonly = True,
-    srcs = ["test/src/flashtransfer/FlashTransferSessionTest.cpp"],
+    srcs = [
+        "test/src/flashtransfer/BankedFlashManagerTest.cpp",
+        "test/src/flashtransfer/FlashDriverSinkTest.cpp",
+        "test/src/flashtransfer/FlashTransferSessionTest.cpp",
+    ],
     visibility = ["//visibility:public"],
     deps = [
         ":flashtransfer",
