@@ -69,8 +69,11 @@ public:
 
     DiagReturnCode::Type execute(uint8_t* request, size_t length)
     {
+        // A realistic transport buffer is required: with maxSize 0 the response
+        // length check in AbstractDiagJob::execute() would mask request format
+        // errors with ISO_RESPONSE_TOO_LONG.
         TransportMessageWithBuffer pRequest(
-            0xF1U, 0x10U, ::etl::span<uint8_t const>(request, length), 0U);
+            0xF1U, 0x10U, ::etl::span<uint8_t const>(request, length), 64U);
         fIncomingDiagConnection.requestMessage = pRequest.get();
         return fRequestDownload.execute(
             fIncomingDiagConnection, request, static_cast<uint16_t>(length));
