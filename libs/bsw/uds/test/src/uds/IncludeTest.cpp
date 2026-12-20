@@ -57,6 +57,7 @@
 #include "uds/services/routinecontrol/RoutineControl.h"
 #include "uds/services/routinecontrol/StartRoutine.h"
 #include "uds/services/routinecontrol/StopRoutine.h"
+#include "uds/services/securityaccess/HmacSecurityAccess.h"
 // #include "uds/services/securityaccess/SecurityAccess.h"
 #include "uds/services/sessioncontrol/DiagnosticSessionControl.h"
 #include "uds/services/sessioncontrol/ISessionPersistence.h"

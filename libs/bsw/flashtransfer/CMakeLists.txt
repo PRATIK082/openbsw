@@ -8,11 +8,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-add_library(flashtransfer src/flashtransfer/FlashTransferSession.cpp)
+add_library(
+    flashtransfer
+    src/flashtransfer/FlashTransferSession.cpp
+    src/flashtransfer/BankedFlashManager.cpp
+    src/flashtransfer/BankMetadata.cpp
+    src/flashtransfer/FlashMetadataStorage.cpp)
 
 target_include_directories(flashtransfer PUBLIC include)
 
-target_link_libraries(flashtransfer PUBLIC etl bsp)
+target_link_libraries(flashtransfer PUBLIC etl bsp persistence)
 
 if (BUILD_EXECUTABLE STREQUAL "unitTest")
     add_subdirectory(test)

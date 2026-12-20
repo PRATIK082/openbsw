@@ -1,0 +1,5 @@
+add_executable(faultinjectionTest src/faultinjection/FaultInjectorTest.cpp)
+
+target_link_libraries(faultinjectionTest PRIVATE faultinjection gmock_main)
+
+gtest_discover_tests(faultinjectionTest PROPERTIES LABELS "faultinjectionTest")

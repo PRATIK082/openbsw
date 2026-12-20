@@ -1,0 +1,5 @@
+add_executable(memoryprotectionTest src/memoryprotection/RegionManagerTest.cpp)
+
+target_link_libraries(memoryprotectionTest PRIVATE memoryprotection gmock_main)
+
+gtest_discover_tests(memoryprotectionTest PROPERTIES LABELS "memoryprotectionTest")

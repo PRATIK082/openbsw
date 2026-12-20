@@ -32,7 +32,7 @@ class TestSink : public ::flashtransfer::IFlashSink
 public:
     bool erase(uint32_t /* address */, uint32_t /* size */) override { return true; }
 
-    bool write(uint32_t address, uint8_t const* data, uint32_t size) override
+    bool write(uint32_t address, uint8_t const* /* data */, uint32_t size) override
     {
         lastWriteAddress = address;
         lastWriteSize    = size;
@@ -73,8 +73,11 @@ public:
 
     DiagReturnCode::Type execute(uint8_t* request, size_t length)
     {
+        // A realistic transport buffer is required: with maxSize 0 the response
+        // length check in AbstractDiagJob::execute() would mask request format
+        // errors with ISO_RESPONSE_TOO_LONG.
         TransportMessageWithBuffer pRequest(
-            0xF1U, 0x10U, ::etl::span<uint8_t const>(request, length), 0U);
+            0xF1U, 0x10U, ::etl::span<uint8_t const>(request, length), 64U);
         fIncomingDiagConnection.requestMessage = pRequest.get();
         return fTransferData.execute(fIncomingDiagConnection, request, static_cast<uint16_t>(length));
     }
