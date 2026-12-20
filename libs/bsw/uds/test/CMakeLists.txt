@@ -37,6 +37,7 @@ add_executable(
     src/uds/services/routinecontrol/RoutineControlTest.cpp
     src/uds/services/routinecontrol/StartRoutineTest.cpp
     src/uds/services/routinecontrol/StopRoutineTest.cpp
+    src/uds/services/securityaccess/HmacSecurityAccessTest.cpp
     src/uds/services/securityaccess/SecurityAccessTest.cpp
     src/uds/services/UdsDemSecurityE2ETest.cpp
     src/uds/services/sessioncontrol/DiagnosticSessionControlTest.cpp
@@ -56,6 +57,8 @@ target_link_libraries(
     udsTest
     PRIVATE uds
             udsMock
+            csm
+            keym
             transportMock
             utCommon
             utilMock

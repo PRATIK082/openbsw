@@ -104,15 +104,19 @@ public:
     void aliveIndication(uint32_t entityId, uint32_t checkpointId = 0U) { checkpointReached(entityId, checkpointId); }
     void aliveCounterIncrement(uint32_t entityId) { checkpointReached(entityId, 0U); }
 
-    /// Issue a Q&A challenge for an entity.
+    /// Issue a Q&A challenge for an entity. A new challenge clears the
+    /// previously satisfied response until checkResponse() succeeds again.
     uint32_t getChallenge(uint32_t entityId);
     uint32_t requestChallenge(uint32_t entityId) { return getChallenge(entityId); }
-    /// Verify a Q&A response; returns true on match.
+    /// Verify a Q&A response; returns true on match. A successful response
+    /// remains satisfied across subsequent supervision cycles until a new
+    /// challenge is requested.
     bool checkResponse(uint32_t entityId, uint32_t response);
     bool verifyResponse(uint32_t entityId, uint32_t response) { return checkResponse(entityId, response); }
     bool qaCheck(uint32_t entityId, uint32_t response) { return checkResponse(entityId, response); }
 
-    /// Evaluate all entities; invokes safe-state callback on any failure.
+    /// Evaluate all entities; invokes the safe-state callback once per
+    /// failure episode (re-armed after a clean supervision cycle).
     void mainFunction();
 
     bool hasFailure() const { return _lastCycleFailed; }
@@ -133,12 +137,12 @@ private:
         bool qaSatisfied{false};
         bool failedLastCycle{false};
         uint32_t currentChallenge{0U};
-        bool qaPending{false};
     };
 
     Entity* find(uint32_t id);
     Entity const* find(uint32_t id) const;
     uint32_t now() const;
+    static uint32_t elapsedMs(uint32_t now, uint32_t then);
 
     etl::map<uint32_t, Entity, MAX_ENTITIES> _entities{};
     bool _initialized{false};
@@ -148,6 +152,7 @@ private:
     uint32_t _challengeCounter{0U};
     etl::map<uint32_t, QaVerifier, MAX_ENTITIES> _qaVerifiers{};
     bool _lastCycleFailed{false};
+    bool _safeStateActive{false};
 };
 
 } // namespace wdgm

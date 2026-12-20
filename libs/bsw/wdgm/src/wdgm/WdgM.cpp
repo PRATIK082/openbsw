@@ -25,6 +25,7 @@ bool WdgM::init(EntityConfig const* entities, size_t count)
     _qaVerifiers.clear();
     _initialized     = false;
     _lastCycleFailed = false;
+    _safeStateActive = false;
     _tick            = 0U;
     _challengeCounter = 0U;
 
@@ -124,6 +125,12 @@ uint32_t WdgM::now() const
     return _tick;
 }
 
+uint32_t WdgM::elapsedMs(uint32_t now, uint32_t then)
+{
+    // Unsigned modular subtraction stays valid across a single 32-bit rollover.
+    return now - then;
+}
+
 void WdgM::checkpointReached(uint32_t entityId, uint32_t /*checkpointId*/)
 {
     Entity* e = find(entityId);
@@ -136,7 +143,7 @@ void WdgM::checkpointReached(uint32_t entityId, uint32_t /*checkpointId*/)
     uint32_t const t = now();
     if (e->hasLastTick)
     {
-        uint32_t const dt = t - e->lastTick;
+        uint32_t const dt = elapsedMs(t, e->lastTick);
         if ((e->config.windowMinMs > 0U) && (dt < e->config.windowMinMs))
         {
             e->windowViolation = true;
@@ -159,7 +166,6 @@ uint32_t WdgM::getChallenge(uint32_t entityId)
     }
     ++_challengeCounter;
     e->currentChallenge = _challengeCounter;
-    e->qaPending        = true;
     e->qaSatisfied      = false;
     return e->currentChallenge;
 }
@@ -184,13 +190,13 @@ bool WdgM::checkResponse(uint32_t entityId, uint32_t response)
         ok = (response == expected);
     }
     e->qaSatisfied = ok;
-    e->qaPending   = false;
     return ok;
 }
 
 void WdgM::mainFunction()
 {
     ++_tick;
+    uint32_t const currentTick = now();
     bool anyFail = false;
     for (auto& kv : _entities)
     {
@@ -211,7 +217,7 @@ void WdgM::mainFunction()
         }
         if (e.config.deadlineMaxMs > 0U && e.hasLastTick)
         {
-            uint32_t const dt = now() - e.lastTick;
+            uint32_t const dt = elapsedMs(currentTick, e.lastTick);
             if (dt > e.config.deadlineMaxMs)
             {
                 fail = true;
@@ -220,8 +226,6 @@ void WdgM::mainFunction()
 
         e.aliveCount       = 0U;
         e.windowViolation  = false;
-        e.qaSatisfied      = false;
-        e.qaPending        = false;
         e.failedLastCycle  = fail;
         if (fail)
         {
@@ -229,9 +233,17 @@ void WdgM::mainFunction()
         }
     }
     _lastCycleFailed = anyFail;
-    if (anyFail && _safeStateCallback)
+    if (anyFail)
     {
-        _safeStateCallback();
+        if (!_safeStateActive && _safeStateCallback)
+        {
+            _safeStateActive = true;
+            _safeStateCallback();
+        }
+    }
+    else
+    {
+        _safeStateActive = false;
     }
 }
 

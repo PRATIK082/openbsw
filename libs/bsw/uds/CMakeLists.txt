@@ -42,6 +42,7 @@ add_library(
     src/uds/services/routinecontrol/RoutineControl.cpp
     src/uds/services/routinecontrol/StartRoutine.cpp
     src/uds/services/routinecontrol/StopRoutine.cpp
+    src/uds/services/securityaccess/HmacSecurityAccess.cpp
     src/uds/services/securityaccess/SecurityAccess.cpp
     src/uds/services/sessioncontrol/DiagnosticSessionControl.cpp
     src/uds/services/testerpresent/TesterPresent.cpp
@@ -56,8 +57,10 @@ target_link_libraries(
     uds
     PUBLIC async
            bsp
+           csm
            faultmanager
            flashtransfer
+           keym
            transport
            transportConfiguration
            udsConfiguration
