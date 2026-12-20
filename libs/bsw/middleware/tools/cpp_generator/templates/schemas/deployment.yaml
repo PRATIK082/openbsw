@@ -205,18 +205,6 @@ definitions:
         items:
           $ref: "#/definitions/pool"
 
-  enum_parameter:
-    type: object
-    additionalProperties: false
-    required:
-      - name
-      - value
-    properties:
-      name:
-        type: string
-      value:
-        type: integer
-
   unsigned_integer_type:
     type: string
     description: "Unsigned integral C++ type"
@@ -225,21 +213,6 @@ definitions:
       - uint16_t
       - uint32_t
       - uint64_t
-
-  bitset_bit:
-    type: object
-    additionalProperties: false
-    required:
-      - name
-      - position
-    properties:
-      name:
-        type: string
-        pattern: "^[A-Za-z][A-Za-z0-9_]*$"
-      position:
-        type: integer
-        description: "Bit index within the value (0 = least significant bit)"
-        minimum: 0
 
   datatype_name:
     type: string
@@ -257,26 +230,26 @@ definitions:
 
   integer_datatype:
     type: object
-    description: "Unsigned integer narrowed to bit_length bits"
+    description: "Unsigned integer narrowed to bitLength bits"
     additionalProperties: false
     required:
       - name
       - kind
-      - type
-      - bit_length
+      - underlyingType
+      - bitLength
       - namespace
     properties:
       name:
         $ref: "#/definitions/datatype_name"
       kind:
         const: integer
-      type:
+      underlyingType:
         $ref: "#/definitions/unsigned_integer_type"
-      bit_length:
+      bitLength:
         $ref: "#/definitions/datatype_bit_length"
       namespace:
         $ref: "#/definitions/datatype_namespace"
-      phy_translation:
+      phyTranslation:
         $ref: "#/definitions/phy_translation"
 
   array_datatype:
@@ -303,62 +276,49 @@ definitions:
         description: "Number of elements"
         minimum: 1
 
+  type_module_reference:
+    type: string
+    description: "Fully qualified name of a type declared in a type module"
+    pattern: "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+
   enum_datatype:
     type: object
-    description: "Scoped enum read from bit_length bits"
+    description: >-
+      Scoped enum read from bitLength bits. The enum is an EnumTypeDef of a
+      type module.
     additionalProperties: false
     required:
       - name
       - kind
       - type
-      - bit_length
-      - parameters
-      - namespace
+      - bitLength
     properties:
       name:
         $ref: "#/definitions/datatype_name"
       kind:
         const: enum
-      namespace:
-        $ref: "#/definitions/datatype_namespace"
       type:
-        $ref: "#/definitions/unsigned_integer_type"
-      bit_length:
+        $ref: "#/definitions/type_module_reference"
+      bitLength:
         $ref: "#/definitions/datatype_bit_length"
-      parameters:
-        type: array
-        minItems: 1
-        items:
-          $ref: "#/definitions/enum_parameter"
 
   bitset_datatype:
     type: object
-    description: "Named flags read from bit_length bits"
+    description: >-
+      Named flags read from bitSize bits. The flags are a BitfieldTypeDef of a
+      type module.
     additionalProperties: false
     required:
       - name
       - kind
       - type
-      - bit_length
-      - bits
-      - namespace
     properties:
       name:
         $ref: "#/definitions/datatype_name"
       kind:
         const: bitset
-      namespace:
-        $ref: "#/definitions/datatype_namespace"
       type:
-        $ref: "#/definitions/unsigned_integer_type"
-      bit_length:
-        $ref: "#/definitions/datatype_bit_length"
-      bits:
-        type: array
-        minItems: 1
-        maxItems: 64
-        items:
-          $ref: "#/definitions/bitset_bit"
+        $ref: "#/definitions/type_module_reference"
 
   datatype:
     description: "Datatype of PDU signals: integer, array, enum or bitset"
@@ -421,6 +381,50 @@ definitions:
               type: string
               pattern: "^[A-Za-z][A-Za-z0-9_]*$"
             value:
+              type: integer
+              minimum: 0
+
+  bitfield_type:
+    type: object
+    description: >-
+      Flags stored in an etl::bitset of bitSize bits. Each discrete whose value
+      is a single bit (and whose mask, if given, equals the value) gets a
+      test<Name>() accessor.
+    additionalProperties: false
+    required:
+      - typeName
+      - name
+      - baseType
+      - bitSize
+      - discretes
+    properties:
+      typeName:
+        const: BitfieldTypeDef
+      name:
+        $ref: "#/definitions/type_identifier"
+      baseType:
+        $ref: "#/definitions/unsigned_integer_type"
+      bitSize:
+        type: integer
+        minimum: 1
+        maximum: 64
+      discretes:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - name
+            - value
+          properties:
+            name:
+              type: string
+              pattern: "^[A-Za-z][A-Za-z0-9_]*$"
+            value:
+              type: integer
+              minimum: 0
+            mask:
               type: integer
               minimum: 0
 
@@ -545,6 +549,7 @@ definitions:
           oneOf:
             - $ref: "#/definitions/alias_type"
             - $ref: "#/definitions/enum_type"
+            - $ref: "#/definitions/bitfield_type"
             - $ref: "#/definitions/string_type"
             - $ref: "#/definitions/struct_type"
             - $ref: "#/definitions/array_type"
@@ -792,7 +797,6 @@ definitions:
           type: string
       commonInclude:
         type: string
-        description: "Include path of the generated common header"
       proxyInclude:
         type: string
         description: "Include path of the generated proxy header"
@@ -912,11 +916,11 @@ definitions:
     additionalProperties: false
     required:
       - offset
-      - scaling_factor
+      - scalingFactor
     properties:
       offset:
         type: number
-      scaling_factor:
+      scalingFactor:
         type: number
         not: {const: 0}
 
@@ -1003,18 +1007,12 @@ definitions:
             generation_mode: {const: mock}
           required: [generation_mode]
         then:
-          properties:
-            headers:
-              required: [reader_mock]
+          required: [readerMockInclude]
       - if:
           required: [transmission]
         then:
-          required: [pdu_id]
+          required: [pdu_id, writerInclude]
           properties:
-            headers:
-              required: [writer]
-              properties:
-                writer: {type: string, minLength: 1}
             generation_mode:
               const: normal
     required:
@@ -1022,7 +1020,8 @@ definitions:
       - namespace
       - size
       - signals
-      - headers
+      - commonInclude
+      - readerInclude
     properties:
       name:
         type: string
@@ -1056,25 +1055,25 @@ definitions:
         pattern: "^[A-Za-z][A-Za-z0-9]*$"
       transmission:
         $ref: "#/definitions/transmission"
-      headers:
-        type: object
-        additionalProperties: false
-        required:
-          - common
-          - reader
-        properties:
-          common:
-            type: string
-            minLength: 1
-          reader:
-            type: string
-            minLength: 1
-          reader_mock:
-            type: string
-            minLength: 1
-          writer:
-            type: string
-            minLength: 1
+      commonInclude:
+        type: string
+        minLength: 1
+      readerInclude:
+        type: string
+        minLength: 1
+      readerMockInclude:
+        type: string
+        minLength: 1
+      writerInclude:
+        type: string
+        minLength: 1
+      typeIncludes:
+        type: array
+        description: >-
+          Headers declaring the enum and bitset types of the signals, typically
+          the `header` of a type module (see 'typeModules').
+        items:
+          type: string
 
       signals:
         type: array

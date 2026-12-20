@@ -64,26 +64,26 @@ datatypes:
   - name: UInt4
     kind: integer
     namespace: org::test::signal
-    type: uint8_t
-    bit_length: 4
+    underlyingType: uint8_t
+    bitLength: 4
   - name: UInt5
     kind: integer
     namespace: org::test::bus
-    type: uint8_t
-    bit_length: 5
+    underlyingType: uint8_t
+    bitLength: 5
   - name: ScaledUInt5
     kind: integer
     namespace: org::test::signal
-    type: uint8_t
-    bit_length: 5
-    phy_translation:
+    underlyingType: uint8_t
+    bitLength: 5
+    phyTranslation:
       offset: 0.0
-      scaling_factor: 0.5
+      scalingFactor: 0.5
   - name: UInt60
     kind: integer
     namespace: org::test::signal
-    type: uint64_t
-    bit_length: 60
+    underlyingType: uint64_t
+    bitLength: 60
   - name: Bytes2
     kind: array
     namespace: org::test::signal
@@ -91,52 +91,14 @@ datatypes:
     length: 2
   - name: ExampleEnum
     kind: enum
-    namespace: org::test::signal
-    type: uint8_t
-    bit_length: 7
-    parameters:
-      - name: Value0
-        value: 0
-      - name: Value1
-        value: 1
-      - name: ErrorValue
-        value: 127
+    type: org::test::signal::ExampleEnum
+    bitLength: 7
   - name: ExampleBitset
     kind: bitset
-    namespace: org::test::signal
-    type: uint8_t
-    bit_length: 5
-    bits:
-      - name: enabled
-        position: 0
-      - name: fault
-        position: 1
-      - name: active
-        position: 2
-      - name: locked
-        position: 3
-      - name: overheated
-        position: 4
+    type: org::test::signal::ExampleBitset
   - name: ExampleBitset64
     kind: bitset
-    namespace: org::test::bus
-    type: uint64_t
-    bit_length: 64
-    bits:
-      - name: enabled
-        position: 0
-      - name: fault
-        position: 1
-      - name: active
-        position: 2
-      - name: locked
-        position: 3
-      - name: overheated
-        position: 4
-      - name: upperWord
-        position: 32
-      - name: highest
-        position: 63
+    type: org::test::bus::ExampleBitset64
 
 dataUnits:
   - name: samplePduWithCrc
@@ -152,10 +114,9 @@ dataUnits:
       modeTrue:
         strategies: []
     namespace: org::test::signal
-    headers:
-      common: org/test/signal/samplePduWithCrcCommon.h
-      reader: org/test/signal/samplePduWithCrcReader.h
-      writer: org/test/signal/samplePduWithCrcWriter.h
+    commonInclude: org/test/signal/samplePduWithCrcCommon.h
+    readerInclude: org/test/signal/samplePduWithCrcReader.h
+    writerInclude: org/test/signal/samplePduWithCrcWriter.h
     signals:
       - name: crc
         datatype: uint8_t
@@ -179,10 +140,11 @@ dataUnits:
       modeTrue:
         strategies: []
     namespace: org::test::signal
-    headers:
-      common: org/test/signal/samplePduWithDatatypesCommon.h
-      reader: org/test/signal/samplePduWithDatatypesReader.h
-      writer: org/test/signal/samplePduWithDatatypesWriter.h
+    commonInclude: org/test/signal/samplePduWithDatatypesCommon.h
+    readerInclude: org/test/signal/samplePduWithDatatypesReader.h
+    writerInclude: org/test/signal/samplePduWithDatatypesWriter.h
+    typeIncludes:
+      - org/test/signal/Datatypes.h
     signals:
       - name: firstSignal
         datatype: ScaledUInt5
@@ -205,9 +167,8 @@ dataUnits:
     pdu_id: 30
     size: 8
     namespace: org::test::bus
-    headers:
-      common: org/test/bus/samplePduWithCrcFromBusCommon.h
-      reader: org/test/bus/samplePduWithCrcFromBusReader.h
+    commonInclude: org/test/bus/samplePduWithCrcFromBusCommon.h
+    readerInclude: org/test/bus/samplePduWithCrcFromBusReader.h
     signals:
       - name: crc
         datatype: uint8_t
@@ -223,9 +184,11 @@ dataUnits:
     pdu_id: 20
     size: 20
     namespace: org::test::bus
-    headers:
-      common: org/test/bus/samplePduWithDatatypesFromBusCommon.h
-      reader: org/test/bus/samplePduWithDatatypesFromBusReader.h
+    commonInclude: org/test/bus/samplePduWithDatatypesFromBusCommon.h
+    readerInclude: org/test/bus/samplePduWithDatatypesFromBusReader.h
+    typeIncludes:
+      - org/test/signal/Datatypes.h
+      - org/test/bus/Datatypes.h
     signals:
       - name: firstSignal
         datatype: UInt5
@@ -241,6 +204,56 @@ dataUnits:
         datatype: bool
 
 typeModules:
+  - namespace: org::test::signal
+    header: org/test/signal/Datatypes.h
+    types:
+      - typeName: EnumTypeDef
+        name: ExampleEnum
+        underlyingType: uint8_t
+        enumerators:
+          - name: Value0
+            value: 0
+          - name: Value1
+            value: 1
+          - name: ErrorValue
+            value: 127
+      - typeName: BitfieldTypeDef
+        name: ExampleBitset
+        baseType: uint8_t
+        bitSize: 5
+        discretes:
+          - name: enabled
+            value: 0x01
+          - name: fault
+            value: 0x02
+          - name: active
+            value: 0x04
+          - name: locked
+            value: 0x08
+          - name: overheated
+            value: 0x10
+  - namespace: org::test::bus
+    header: org/test/bus/Datatypes.h
+    types:
+      - typeName: BitfieldTypeDef
+        name: ExampleBitset64
+        baseType: uint64_t
+        bitSize: 64
+        discretes:
+          - name: enabled
+            value: 0x01
+          - name: fault
+            value: 0x02
+          - name: active
+            value: 0x04
+          - name: locked
+            value: 0x08
+          - name: overheated
+            value: 0x10
+          - name: upperWord
+            value: 0x100000000
+          - name: highest
+            value: 0x8000000000000000
   - namespace: org::test::foo::Foo
     header: org/test/foo/FooTypes.h
     types:
