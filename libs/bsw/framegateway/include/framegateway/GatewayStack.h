@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup framegateway
+ * \req SYS-GW-005 Combined gateway lifecycle orchestrator with diagnostics/XCP.
+ * \trace TEST: GatewayStackTest (libs/bsw/framegateway/test)
  */
 #pragma once
 

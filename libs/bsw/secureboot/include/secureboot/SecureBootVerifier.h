@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup secureboot
+ * \req SYS-MW-013 Secure boot image verification with rollback protection.
+ * \trace TEST: SecureBootVerifierTest (libs/bsw/secureboot/test)
  */
 
 #pragma once

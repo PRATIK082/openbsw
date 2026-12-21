@@ -19,6 +19,8 @@
  * (FULL / SILENT / NO). Users request/release communication per
  * (user, channel); the channel mode is the highest request among its users.
  * Tick-driven via mainFunction().
+ * \req SYS-COMM-001 Communication channel and user request aggregation (ComM).
+ * \trace TEST: CommChannelManagerTest (libs/bsw/commchannel/test)
  */
 #pragma once
 

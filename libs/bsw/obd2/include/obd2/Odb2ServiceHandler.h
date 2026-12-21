@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup obd2
+ * \req SYS-MW-011 OBD-II diagnostic service handling.
+ * \trace TEST: Odb2ServiceHandlerTest (libs/bsw/obd2/test)
  */
 
 #pragma once

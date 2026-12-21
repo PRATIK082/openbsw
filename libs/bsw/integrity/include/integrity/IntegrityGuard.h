@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup integrity
+ * \req SYS-INTEGRITY-001 E2E profiles, rolling counters and CRC protection.
+ * \trace TEST: IntegrityGuardTest (libs/bsw/integrity/test)
  */
 
 #pragma once

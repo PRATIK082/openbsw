@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup commgateway
+ * \req SYS-GW-002 Signal-level gateway routing, transforms and rate limiting.
+ * \trace TEST: SignalGatewayTest (libs/bsw/commgateway/test)
  */
 #pragma once
 

@@ -8,6 +8,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
+/**
+ * \file
+ * \ingroup someip
+ * \req SYS-MW-003 SOME/IP message header codec.
+ * \trace TEST: MessageTest (libs/bsw/someip/test)
+ */
 #pragma once
 
 #include "someip/Types.h"

@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup multicore
+ * \req SYS-MW-007 Lock-free SPSC cross-core queue.
+ * \trace TEST: CrossCoreQueueTest (libs/bsw/multicore/test)
  */
 
 #pragma once

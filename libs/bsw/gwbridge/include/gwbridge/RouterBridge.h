@@ -17,6 +17,8 @@
  * TxAdapterTable) to io::IReader/io::IWriter endpoints from IoBridge.
  * Tables are built code-first from plain structs; the same structs map 1:1
  * to tools/blob routing.jsonl entries for production blob generation.
+ * \req SYS-GW-007 Bridge between legacy routing::Router and I/O endpoints.
+ * \trace TEST: RouterBridgeTest (libs/bsw/gwbridge/test)
  */
 #pragma once
 

@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup asil
+ * \req SYS-MW-014 ASIL decomposition and requirement allocation.
+ * \trace TEST: AsilTest (libs/bsw/asil/test)
  */
 
 #pragma once

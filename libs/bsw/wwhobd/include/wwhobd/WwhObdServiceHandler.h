@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup wwhobd
+ * \req SYS-MW-012 WWH-OBD service handling.
+ * \trace TEST: WwhObdServiceHandlerTest (libs/bsw/wwhobd/test)
  */
 
 #pragma once

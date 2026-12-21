@@ -8,6 +8,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
+/**
+ * \file
+ * \ingroup routing
+ * \req SYS-GW-008 PDU router forwarding according to a routing table.
+ * \trace TEST: RouterTest (libs/bsw/routing/test)
+ */
 #pragma once
 
 #include "routing/Logger.h"

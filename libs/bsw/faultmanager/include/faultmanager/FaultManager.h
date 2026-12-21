@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup faultmanager
+ * \req SYS-FAULT-001 DTC storage, debounce/aging, readiness and inhibition.
+ * \trace TEST: FaultManagerTest (libs/bsw/faultmanager/test)
  */
 
 #pragma once

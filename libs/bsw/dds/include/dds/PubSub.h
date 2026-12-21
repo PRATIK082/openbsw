@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup dds
+ * \req SYS-MW-001 DDS-like pub/sub with reliability and history.
+ * \trace TEST: PubSubTest (libs/bsw/dds/test)
  */
 
 #pragma once

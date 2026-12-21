@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup pfm
+ * \req SYS-MW-009 Program flow checkpoint monitoring.
+ * \trace TEST: ProgramFlowMonitorTest (libs/bsw/pfm/test)
  */
 
 #pragma once

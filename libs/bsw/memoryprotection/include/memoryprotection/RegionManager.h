@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup memoryprotection
+ * \req SYS-MW-005 Memory protection region bookkeeping and MPU binding.
+ * \trace TEST: RegionManagerTest (libs/bsw/memoryprotection/test)
  */
 
 #pragma once

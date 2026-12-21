@@ -18,6 +18,8 @@
  * propagation. A gateway keeps the whole ECU awake as long as any channel is
  * requesting, kept awake, or awake; allows global sleep only when all channels
  * are ready to sleep and no keep-awake is held.
+ * \req SYS-COMM-004 Gateway network management across channels.
+ * \trace TEST: CanNmTest (libs/bsw/nm/test)
  */
 #pragma once
 

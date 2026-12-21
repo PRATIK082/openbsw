@@ -8,6 +8,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
+/**
+ * \file
+ * \ingroup someip
+ * \req SYS-MW-004 SOME/IP service discovery codec and registry.
+ * \trace TEST: ServiceDiscoveryTest (libs/bsw/someip/test)
+ */
 #pragma once
 
 #include "someip/Types.h"

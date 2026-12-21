@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup canstack
+ * \req SYS-CAN-004 Frame/signal routing with optional signal transform.
+ * \trace TEST: CanRouterTest (libs/bsw/canstack/test)
  */
 #pragma once
 

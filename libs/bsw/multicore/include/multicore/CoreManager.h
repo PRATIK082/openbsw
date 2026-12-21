@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup multicore
+ * \req SYS-MW-006 Multi-core lifecycle and heartbeat supervision.
+ * \trace TEST: CoreManagerTest (libs/bsw/multicore/test)
  */
 
 #pragma once

@@ -18,6 +18,8 @@
  * (see GatewayNm).
  *
  * Tick-driven via mainFunction() (caller-provided tick, ms).
+ * \req SYS-COMM-003 AUTOSAR-style CAN network management state machine.
+ * \trace TEST: CanNmTest (libs/bsw/nm/test)
  */
 #pragma once
 
