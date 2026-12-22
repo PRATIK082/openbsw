@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup commgateway
+ * \req SYS-GW-001 Protocol-agnostic communication gateway orchestration.
+ * \trace TEST: CommStackTest (libs/bsw/commgateway/test)
  */
 #pragma once
 

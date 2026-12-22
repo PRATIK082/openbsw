@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup canstack
+ * \req SYS-CAN-003 DBC signal database, packing/unpacking and multiplexing.
+ * \trace TEST: SignalDbTest (libs/bsw/canstack/test)
  */
 #pragma once
 

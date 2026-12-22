@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup dds
+ * \req SYS-MW-002 RTPS message codec.
+ * \trace TEST: RtpsCodecTest (libs/bsw/dds/test)
  */
 
 #pragma once

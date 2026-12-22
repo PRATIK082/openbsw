@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup fmeda
+ * \req SYS-MW-010 FMEDA hardware safety metrics engine.
+ * \trace TEST: FmedaEngineTest (libs/bsw/fmeda/test)
  */
 
 #pragma once

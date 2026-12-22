@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup commgateway
+ * \req SYS-GW-006 Per-channel communication state machine and recovery.
+ * \trace TEST: CommStateManagerTest (libs/bsw/commgateway/test)
  */
 #pragma once
 

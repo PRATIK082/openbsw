@@ -11,6 +11,7 @@
 /**
  * \file
  * \ingroup securedpdu
+ * \trace TEST: SecuredPduTest (libs/bsw/securedpdu/test)
  */
 
 #pragma once
@@ -57,8 +58,8 @@ struct SecuredPduConfig
  * keym and used through csm::ICryptoService; both are injected so the handler
  * can be tested without hardware crypto or NVM.
  *
- * \req SYS-CRYPTO-008 Authenticate PDUs with truncated HMAC-SHA256.
- * \req SYS-CRYPTO-009 Reject replayed PDUs using a freshness counter.
+ * \req SYS-SEC-001 Authenticate PDUs with truncated HMAC-SHA256.
+ * \req SYS-SEC-002 Reject replayed PDUs using a freshness counter.
  */
 class SecuredPduHandler
 {

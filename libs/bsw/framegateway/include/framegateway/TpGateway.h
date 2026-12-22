@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup framegateway
+ * \req SYS-GW-004 ISO-TP segmentation/reassembly and flow control.
+ * \trace TEST: TpGatewayTest (libs/bsw/framegateway/test)
  */
 #pragma once
 

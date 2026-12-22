@@ -18,6 +18,8 @@
  * (see GatewayNm).
  *
  * Tick-driven via mainFunction() (caller-provided tick, ms).
+ * \req SYS-COMM-005 Link-layer network management facade.
+ * \trace TEST: CanNmTest (libs/bsw/nm/test)
  */
 #pragma once
 

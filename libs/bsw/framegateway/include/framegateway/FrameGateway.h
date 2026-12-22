@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup framegateway
+ * \req SYS-GW-003 Frame/PDU extraction, packing and routing.
+ * \trace TEST: FrameGatewayTest (libs/bsw/framegateway/test)
  */
 #pragma once
 

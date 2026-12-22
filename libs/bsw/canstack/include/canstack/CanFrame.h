@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup canstack
+ * \req SYS-CAN-001 Classic CAN frame value object and validation.
+ * \trace TEST: CanFrameTest (libs/bsw/canstack/test)
  */
 #pragma once
 

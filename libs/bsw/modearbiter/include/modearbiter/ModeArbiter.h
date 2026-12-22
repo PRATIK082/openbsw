@@ -17,6 +17,8 @@
  * Arbitrates ECU modes: evaluates rules (conditions) and on mode change
  * executes registered actions. Reuses ecumode::EcuMode and
  * ecumode::CommStateManagerPhase5 (no duplication).
+ * \req SYS-COMM-002 BSW mode arbitration and action execution (BswM).
+ * \trace TEST: ModeArbiterTest (libs/bsw/modearbiter/test)
  */
 #pragma once
 

@@ -11,6 +11,8 @@
 /**
  * \file
  * \ingroup timingprotection
+ * \req SYS-MW-008 Execution time supervision and violations.
+ * \trace TEST: ExecutionTimeMonitorTest (libs/bsw/timingprotection/test)
  */
 
 #pragma once
